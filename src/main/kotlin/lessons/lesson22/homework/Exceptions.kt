@@ -3,88 +3,61 @@ package lessons.lesson22.homework
 ////Воспроизвести фрагменты кода, которые могут привести к возникновению исключений:
 ////
 ////1. NullPointerException
-//
-//fun convert(arg: Int?): String {
-//    return (arg as Double).toString()
-//}
-//
-//try {
-//    null!!
-//} catch (e: NullPointerException) {
-//    println("It is NullPointerException! \uD83C\uDF89")
-//}
-//
+
+fun convert(arg: Int?): String {
+    return (arg as Double).toString()
+}
+
 ////2. IndexOutOfBoundsException
-//
-//fun print(printed: List<Double>) {
-//    printed[8]
-//}
-//
-//try {
-//    listOf("")[1]
-//} catch (e: IndexOutOfBoundsException) {
-//    println("It is IndexOutOfBoundsException! \uD83C\uDF89")
-//}
-//
+
+fun print(printed: List<Double>) {
+    printed[8]
+}
+
 ////3. ClassCastException
-//
-//fun convertToList() {
-//    arrayOf(1, 2, 3) as List<*>
-//}
-//
-//try {
-//    "" as Int
-//} catch (e: ClassCastException) {
-//    println("It is ClassCastException! \uD83C\uDF89")
-//}
-//
+
+fun convertToList() {
+    arrayOf(1, 2, 3) as List<*>
+}
+
 ////4. IllegalArgumentException
 //
-//try {
-//    require(false)
-//} catch (e: IllegalArgumentException) {
-//    println("It is IllegalArgumentException! \uD83C\uDF89")
-//}
+fun changeString(arg: String) {
+    require(arg.length < 5)
+}
+
 //
 ////5. NumberFormatException
 //
-//try {
-//    "".toInt()
-//} catch (e: NumberFormatException) {
-//    println("It is NumberFormatException! \uD83C\uDF89")
-//}
+fun convert1(arg: String): Int {
+    return arg.toInt()
+}
+
 //
 ////6. IllegalStateException
 //
-//try {
-//    check(false)
-//} catch (e: IllegalStateException) {
-//    println("It is IllegalStateException! \uD83C\uDF89")
-//}
+fun checkState(state: Boolean) {
+    check(state)
+}
 //
-////7. OutOfMemoryError
-//
-//try {
-//    (0..Long.MAX_VALUE).map { Long.MAX_VALUE }
-//} catch (e: OutOfMemoryError) {
-//    println("It is OutOfMemoryError! \uD83C\uDF89")
-//}
-//
-////8. StackOverflowError
-//
-//try {
-//    a()
-//} catch (e: StackOverflowError) {
-//    println("It is StackOverflowError! \uD83C\uDF89")
-//}
-//}
-//
-//fun a() {
-//    a()
-//}
 
 //Задание 9. Оберни все вызовы из предыдущего задания в блок try-catch и создай
 //для каждого типа ошибки свой catch блок
+
+//Задание 10. Напиши функцию, которая принимает nullable аргумент типа Any и в блоке try/catch выполни набор действий с этим аргументом которые могут потенциально вызвать одно из исключений в этом же порядке:
+
+//1. NullPointerException
+//2. IndexOutOfBoundsException
+//3. ClassCastException
+//4. IllegalArgumentException
+//5. NumberFormatException
+//6. IllegalStateException
+//В блоке catch перехватывай исключение с общим типом Throwable а внутри через when
+//определи тип исключения и выведи сообщение с названием исключения. Сразу после
+//when выброси перехваченное исключение через throw, чтобы прекратить работу
+//программы. Если аргумент функции не вызвал исключение, то выведи текст,
+//сообщающий, что переданный аргумент фантастически хорош!
+//
 
 fun catchable(arg: Any?) {
     try {
@@ -109,20 +82,6 @@ fun catchable(arg: Any?) {
     println("We have a fantastically good argument!")
 }
 
-//Задание 10. Напиши функцию, которая принимает nullable аргумент типа Any и в блоке try/catch выполни набор действий с этим аргументом которые могут потенциально вызвать одно из исключений в этом же порядке:
-
-//1. NullPointerException
-//2. IndexOutOfBoundsException
-//3. ClassCastException
-//4. IllegalArgumentException
-//5. NumberFormatException
-//6. IllegalStateException
-//В блоке catch перехватывай исключение с общим типом Throwable а внутри через when
-//определи тип исключения и выведи сообщение с названием исключения. Сразу после
-//when выброси перехваченное исключение через throw, чтобы прекратить работу
-//программы. Если аргумент функции не вызвал исключение, то выведи текст,
-//сообщающий, что переданный аргумент фантастически хорош!
-//
 //Задание 11. Создай свой тип исключения в отдельном файле, наследуемый от
 //AssertionError и принимающий текст. Выброси это исключение в main
 
@@ -139,8 +98,72 @@ class MyRuntimeException(cause: IndexOutOfBoundsException) : RuntimeException(ca
 
 fun main() {
 //    println(convert(null))
+    try {
+        println(convert(null))
+    } catch (e: NullPointerException) {
+        println("Передан неверный аргумент")
+    }
 //    println(print(listOf(0.0, 1.1, 2.2)))
+
+    try {
+        println(print(listOf(0.0, 1.1, 2.2)))
+    } catch (e: IndexOutOfBoundsException) {
+        println("Вы просите несуществующий индекс")
+    }
+
 //    println(convertToList())
+
+    try {
+        println(convertToList())
+    } catch (e: ClassCastException) {
+        println("Превращения не случилось")
+    }
+
+//    println(changeString("Orange"))
+
+    try {
+        println(changeString("Orange"))
+    } catch (e: IllegalArgumentException) {
+        println("Слишком длинная строка")
+    }
+
+//    println(convert1("Hey"))
+
+    try {
+        println(convert1("Hey"))
+    } catch (e: NumberFormatException) {
+        println("Преобразование не удалось")
+    }
+
+//    println(checkState(false))
+
+    try {
+        println(checkState(false))
+    } catch (e: IllegalStateException) {
+        println("Состояние объекта оставляет желать лучшего")
+
+//7. OutOfMemoryError
+
+        try {
+            (0..Long.MAX_VALUE).map { Long.MAX_VALUE }
+        } catch (e: OutOfMemoryError) {
+            println("It is OutOfMemoryError! \uD83C\uDF89")
+        }
+
+        ////8. StackOverflowError
+        fun a() {
+            a()
+        }
+
+        try {
+            a()
+        } catch (e: StackOverflowError) {
+            println("It is StackOverflowError! \uD83C\uDF89")
+        }
+    }
+
+    //10.
+
     catchable(null)
     catchable("WTF?")
     catchable(listOf(""))
