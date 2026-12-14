@@ -10,9 +10,9 @@ class Employee(val name: String, val age: Int, val position: String) {
 }
 
 // Задание 1
-fun timeTracker(fnc: () -> Any): Long {
+fun timeTracker(arg: () -> Any): Long {
     val start = System.currentTimeMillis()
-    fnc()
+    arg()
     return System.currentTimeMillis() - start
 }
 
@@ -58,15 +58,15 @@ fun main() {
     println("Время выполнения: ${timeTracker(myFunction)} мс")
 
     // Задание 2
-    val em = Employee("Ivan", 23, "QA Engineer").apply {
-        email = "ivan@gm.com"
-        department = "dep1"
+    val em = Employee("Max", 31, "DevOps").apply {
+        email = "max@mail.ru"
+        department = "R&D"
     }
     printEmployee(em)
 
     // Задание 3
-    val person1 = Person("Anna", 26).also {
-        it.email = "anna@gm.com"
+    val person1 = Person("Boris", 29).also {
+        it.email = "borya@gmail.com"
         printPerson(it)
     }
 
@@ -74,7 +74,7 @@ fun main() {
     val employee1 = with(person1) {
         Employee(name, age, "Front dev").also {
             it.email = email
-            it.department = "dep2"
+            it.department = "R&D"
         }
     }
     printEmployee(employee1)
